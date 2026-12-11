@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.kmbeast.mapper.ChatSessionMapper">
+
+    <insert id="save" parameterType="cn.kmbeast.pojo.entity.ChatSession" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO chat_session (user1_id, user2_id, product_id, last_message, last_message_time, user1_unread, user2_unread, create_time)
+        VALUES (#{user1Id}, #{user2Id}, #{productId}, #{lastMessage}, #{lastMessageTime}, #{user1Unread}, #{user2Unread}, #{createTime})
+    </insert>
+
+    <update id="update" parameterType="cn.kmbeast.pojo.entity.ChatSession">
+        UPDATE chat_session
+        SET last_message = #{lastMessage},
+            last_message_time = #{lastMessageTime},
+            update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateUnreadCount">
+        UPDATE chat_session
+        <set>
+            <if test="isUser1">
+                user1_unread = user1_unread + #{increment},
+            </if>
+            <if test="!isUser1">
+                user2_unread = user2_unread + #{increment},
+            </if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{sessionId}
+    </update>
+
+    <update id="clearUnreadCount">
+        UPDATE chat_session
+        <set>
+            <if test="isUser1">
+                user1_unread = 0,
+            </if>
+            <if test="!isUser1">
+                user2_unread = 0,
+            </if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{sessionId}
+    </update>
+
+    <select id="queryByUserIds" resultType="cn.kmbeast.pojo.entity.ChatSession">
+        SELECT * FROM chat_session
+        WHERE (user1_id = #{user1Id} AND user2_id = #{user2Id})
+           OR (user1_id = #{user2Id} AND user2_id = #{user1Id})
+        LIMIT 1
+    </select>
+
+    <select id="queryById" resultMap="SessionListResultMap">
+        SELECT cs.*,
+               CASE WHEN cs.user1_id = #{userId} THEN cs.user2_id ELSE cs.user1_id END as other_user_id,
+               u.user_name as other_user_name,
+               u.user_avatar as other_user_avatar,
+               CASE WHEN cs.user1_id = #{userId} THEN cs.user1_unread ELSE cs.user2_unread END as unread_count,
+               p.name as product_name,
+               p.cover_list as product_cover
+        FROM chat_session cs
+        LEFT JOIN user u ON (CASE WHEN cs.user1_id = #{userId} THEN cs.user2_id ELSE cs.user1_id END) = u.id
+        LEFT JOIN product p ON cs.product_id = p.id
+        WHERE cs.id = #{id}
+    </select>
+
+    <select id="queryByUserId" resultMap="SessionListResultMap">
+        SELECT cs.*,
+               CASE WHEN cs.user1_id = #{userId} THEN cs.user2_id ELSE cs.user1_id END as other_user_id,
+               u.user_name as other_user_name,
+               u.user_avatar as other_user_avatar,
+               CASE WHEN cs.user1_id = #{userId} THEN cs.user1_unread ELSE cs.user2_unread END as unread_count,
+               p.name as product_name,
+               p.cover_list as product_cover
+        FROM chat_session cs
+        LEFT JOIN user u ON (CASE WHEN cs.user1_id = #{userId} THEN cs.user2_id ELSE cs.user1_id END) = u.id
+        LEFT JOIN product p ON cs.product_id = p.id
+        WHERE cs.user1_id = #{userId} OR cs.user2_id = #{userId}
+        ORDER BY cs.last_message_time DESC
+        <if test="current != null and size != null">
+            LIMIT #{current}, #{size}
+        </if>
+    </select>
+
+    <select id="queryCount" resultType="integer">
+        SELECT COUNT(*)
+        FROM chat_session cs
+        WHERE cs.user1_id = #{userId} OR cs.user2_id = #{userId}
+    </select>
+
+    <resultMap id="BaseResultMap" type="cn.kmbeast.pojo.vo.ChatSessionVO">
+        <id column="id" property="id"/>
+        <result column="user1_id" property="user1Id"/>
+        <result column="user2_id" property="user2Id"/>
+        <result column="product_id" property="productId"/>
+        <result column="last_message" property="lastMessage"/>
+        <result column="last_message_time" property="lastMessageTime"/>
+        <result column="user1_unread" property="user1Unread"/>
+        <result column="user2_unread" property="user2Unread"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="other_user_name" property="otherUserName"/>
+        <result column="other_user_avatar" property="otherUserAvatar"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_cover" property="productCover"/>
+    </resultMap>
+
+    <resultMap id="SessionListResultMap" type="cn.kmbeast.pojo.vo.ChatSessionVO">
+        <id column="id" property="id"/>
+        <result column="user1_id" property="user1Id"/>
+        <result column="user2_id" property="user2Id"/>
+        <result column="product_id" property="productId"/>
+        <result column="last_message" property="lastMessage"/>
+        <result column="last_message_time" property="lastMessageTime"/>
+        <result column="user1_unread" property="user1Unread"/>
+        <result column="user2_unread" property="user2Unread"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="other_user_id" property="otherUserId"/>
+        <result column="other_user_name" property="otherUserName"/>
+        <result column="other_user_avatar" property="otherUserAvatar"/>
+        <result column="unread_count" property="unreadCount"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_cover" property="productCover"/>
+    </resultMap>
+
+</mapper>

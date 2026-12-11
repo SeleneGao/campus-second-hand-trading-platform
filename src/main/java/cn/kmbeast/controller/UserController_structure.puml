@@ -1,0 +1,262 @@
+@startuml
+
+/' diagram meta data start
+config=StructureConfiguration;
+{
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": true,
+    "cutTests": true,
+    "cutClient": true,
+    "cutDataAccess": false,
+    "cutInterfaceStructures": false,
+    "cutDataStructures": false,
+    "cutGetterAndSetter": true,
+    "cutConstructors": true
+  },
+  "graphTraversal": {
+    "forwardDepth": 6,
+    "backwardDepth": 6,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showClassGenericTypes": true,
+    "showMethods": true,
+    "showMethodParameterNames": true,
+    "showMethodParameterTypes": true,
+    "showMethodReturnType": true,
+    "showPackageLevels": 2,
+    "showDetailedClassStructure": true
+  },
+  "rootClass": "cn.kmbeast.controller.UserController",
+  "extensionCallbackMethod": "" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="TB"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_607165635 { 
+   	label=kmbeast
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   subgraph cluster_1815062253 { 
+   	label=controller
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   UserController948026032[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)UserController</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   userService: UserService [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ auth(): Result&lt;UserVO&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ backUpdate(user: User): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ batchDelete(ids: List&lt;Integer&gt;): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getById(id: Integer): Result&lt;UserVO&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ insert(userRegisterDTO: UserRegisterDTO): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ login(userLoginDTO: UserLoginDTO): Result&lt;Object&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ query(userQueryDto: UserQueryDto): Result&lt;List&lt;User&gt;&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ register(userRegisterDTO: UserRegisterDTO): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ update(userUpdateDTO: UserUpdateDTO): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ updatePwd(map: Map&lt;String, String&gt;): Result&lt;String&gt;</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_2000376572 { 
+   	label=service
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   UserServiceImpl1405944429[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)UserServiceImpl</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   userMapper: UserMapper [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ auth(): Result&lt;UserVO&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ backUpdate(user: User): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ batchDelete(ids: List&lt;Integer&gt;): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ getById(id: Integer): Result&lt;UserVO&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ insert(userRegisterDTO: UserRegisterDTO): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ login(userLoginDTO: UserLoginDTO): Result&lt;Object&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ query(userQueryDto: UserQueryDto): Result&lt;List&lt;User&gt;&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ register(userRegisterDTO: UserRegisterDTO): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ update(userUpdateDTO: UserUpdateDTO): Result&lt;String&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ updatePwd(map: Map&lt;String, String&gt;): Result&lt;String&gt;</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_2010453099 { 
+   	label=pojo
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   ApiResult652191900[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)ApiResult&lt;T&gt;</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   data: T [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   total: Integer [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ error(msg: String): ApiResult&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ success(): ApiResult&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ success(data: T): ApiResult&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ success(data: T, total: Integer): ApiResult&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ success(msg: String): ApiResult&lt;T&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ success(msg: String, data: T): ApiResult&lt;T&gt;</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+PageResult652191900[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)PageResult&lt;T&gt;</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   data: T [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   total: Integer [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" ># canEqual(other: Object): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ success(data: T, total: Integer): Result&lt;T&gt;</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+Result652191900[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Result&lt;T&gt;</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   code: Integer [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   msg: String [0..1]</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+User1096256089[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)User</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   createTime: LocalDateTime [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   id: Integer [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   isLogin: Boolean [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   isWord: Boolean [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   lastLoginTime: LocalDateTime [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userAccount: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userAvatar: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userEmail: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userName: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userPwd: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   userRole: Integer [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ builder(): UserBuilder</TD></TR>
+<TR><TD ALIGN="LEFT" ># canEqual(other: Object): boolean</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+
+subgraph cluster_2105228992 { 
+   	label=utils
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   JwtUtil351932803[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)JwtUtil</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ fromToken(token: String): Claims</TD></TR>
+<TR><TD ALIGN="LEFT" >+ toToken(id: Integer, role: Integer): String</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+} 
+
+'edges    
+Result652191900 -> ApiResult652191900[arrowhead=none, arrowtail=empty, dir=both];
+Result652191900 -> PageResult652191900[arrowhead=none, arrowtail=empty, dir=both];
+UserController948026032 -> UserServiceImpl1405944429[arrowhead=none];
+UserServiceImpl1405944429 -> JwtUtil351932803[label="login() -> toToken()"];
+UserServiceImpl1405944429 -> PageResult652191900[label="query() -> success()"];
+    
+}
+@enduml

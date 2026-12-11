@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.kmbeast.mapper.ChatMessageMapper">
+
+    <insert id="save" parameterType="cn.kmbeast.pojo.entity.ChatMessage" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO chat_message (session_id, sender_id, receiver_id, message_type, content, product_id, is_read, create_time)
+        VALUES (#{sessionId}, #{senderId}, #{receiverId}, #{messageType}, #{content}, #{productId}, #{isRead}, #{createTime})
+    </insert>
+
+    <update id="markAsRead">
+        UPDATE chat_message
+        SET is_read = 1
+        WHERE session_id = #{sessionId} AND receiver_id = #{receiverId} AND is_read = 0
+    </update>
+
+    <select id="queryBySessionId" resultMap="MessageResultMap">
+        SELECT cm.*, 
+               u.user_name as sender_name,
+               u.user_avatar as sender_avatar,
+               p.name as product_name,
+               p.cover_list as product_cover,
+               p.price as product_price
+        FROM chat_message cm
+        LEFT JOIN user u ON cm.sender_id = u.id
+        LEFT JOIN product p ON cm.product_id = p.id
+        WHERE cm.session_id = #{sessionId}
+        ORDER BY cm.create_time ASC
+        <if test="current != null and size != null">
+            LIMIT #{current}, #{size}
+        </if>
+    </select>
+
+    <select id="queryCount" resultType="integer">
+        SELECT COUNT(*)
+        FROM chat_message
+        WHERE session_id = #{sessionId}
+    </select>
+
+    <select id="queryUnreadCount" resultType="integer">
+        SELECT COUNT(*)
+        FROM chat_message
+        WHERE receiver_id = #{userId} AND is_read = 0
+    </select>
+
+    <select id="queryById" resultMap="MessageResultMap">
+        SELECT cm.*, 
+               u.user_name as sender_name,
+               u.user_avatar as sender_avatar,
+               p.name as product_name,
+               p.cover_list as product_cover,
+               p.price as product_price
+        FROM chat_message cm
+        LEFT JOIN user u ON cm.sender_id = u.id
+        LEFT JOIN product p ON cm.product_id = p.id
+        WHERE cm.id = #{id}
+    </select>
+
+    <resultMap id="MessageResultMap" type="cn.kmbeast.pojo.vo.ChatMessageVO">
+        <id column="id" property="id"/>
+        <result column="session_id" property="sessionId"/>
+        <result column="sender_id" property="senderId"/>
+        <result column="receiver_id" property="receiverId"/>
+        <result column="message_type" property="messageType"/>
+        <result column="content" property="content"/>
+        <result column="product_id" property="productId"/>
+        <result column="is_read" property="isRead"/>
+        <result column="create_time" property="createTime"/>
+        <result column="sender_name" property="senderName"/>
+        <result column="sender_avatar" property="senderAvatar"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_cover" property="productCover"/>
+        <result column="product_price" property="productPrice"/>
+    </resultMap>
+
+</mapper>
